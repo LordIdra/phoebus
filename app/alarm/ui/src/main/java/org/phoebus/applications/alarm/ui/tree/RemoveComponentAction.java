@@ -79,7 +79,7 @@ class RemoveComponentAction extends MenuItem
                         model.removeComponent(item);
                     } catch (Exception e) {
                         ExceptionDetailsErrorDialog.openError(Messages.error,
-                                Messages.removeNodeFailed,
+                                Messages.removeComponentFailed,
                                 e);
                         // Breaking under the assumption that if one fails, all will fail
                         break;
