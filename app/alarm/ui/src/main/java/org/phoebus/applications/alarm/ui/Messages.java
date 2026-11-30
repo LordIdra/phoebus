@@ -47,6 +47,7 @@ public class Messages
     public static String configChangedOnServer;
     public static String countLabel;
     public static String countLabelTooltip;
+    public static String custom;
     public static String delayLabel;
     public static String delayLabelTooltip;
     public static String descriptionLabel;
@@ -134,6 +135,9 @@ public class Messages
     public static String renameItem;
     public static String renameDialogLabel;
     public static String renameDialogTitle;
+    public static String selectedDateInThePast;
+    public static String today;
+    public static String tomorrow;
     public static String renameItemFailed;
     public static String saveChanges;
     public static String search;
@@ -144,7 +148,6 @@ public class Messages
     public static String totalPVs;
     public static String unacknowledgeFailed;
     public static String updateAlarmItemConfig;
-    public static String withEnableDate;
 
     static
     {

@@ -819,7 +819,7 @@ public class AlarmTreeView extends BorderPane implements AlarmClientListener
                 }
                 if (selection.size() >= 1)
                 {
-                    manageMenuItems.add(new EnableComponentAction(tree_view, model, selection));
+                    manageMenuItems.add(new EnableAction(tree_view, model, selection));
                     manageMenuItems.add(new DisableAction(tree_view, model, selection));
                     if (is_editing_mode.get())
                         manageMenuItems.add(new RemoveComponentAction(tree_view, model, selection, this));
