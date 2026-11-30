@@ -411,13 +411,6 @@ public class AlarmTreeView extends BorderPane implements AlarmClientListener
             return true;
         }
 
-        // Always show components with no children... unfortunate tradeoff; otherwise they would never be shown because
-        // they don't have any leaf to match the filters
-        final boolean isEmptyComponent = item.getValue() instanceof final AlarmClientNode node && node.getChildren().isEmpty();
-        if (isEmptyComponent) {
-            return true;
-        }
-
         // At this point, the item must match both the search and the filter to be displayed
         final boolean matchesSearch = searchBox.getText().isEmpty() || item.getValue() instanceof final AlarmClientLeaf leaf
                 && leaf.getName().toLowerCase().contains(searchBox.getText().toLowerCase());
