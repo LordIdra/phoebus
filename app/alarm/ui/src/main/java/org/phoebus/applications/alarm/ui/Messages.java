@@ -50,6 +50,13 @@ public class Messages
     public static String delayLabelTooltip;
     public static String descriptionLabel;
     public static String descriptionLabelTooltip;
+    public static String createAlarmsDialogTitle;
+    public static String createAlarmsDialogHint;
+    public static String createAlarmFailed;
+    public static String creatingAlarms;
+    public static String createNodeDialogTitle;
+    public static String createNodeDialogHeader;
+    public static String createNodeFailed;
     public static String disableAlarmFailed;
     public static String disableAlarms;
     public static String disabled;
@@ -117,6 +124,7 @@ public class Messages
     public static String promptTitle;
     public static String pvAlreadyExists;
     public static String removeComponentFailed;
+    public static String pvEnteredMoreThanOnce;
     public static String renameItem;
     public static String renameDialogLabel;
     public static String renameDialogTitle;
@@ -126,6 +134,7 @@ public class Messages
     public static String searchByPv;
     public static String showAlarmsTooltip;
     public static String showDisabledTooltip;
+    public static String specificPvAlreadyExists;
     public static String totalPVs;
     public static String unacknowledgeFailed;
     public static String updateAlarmItemConfig;
