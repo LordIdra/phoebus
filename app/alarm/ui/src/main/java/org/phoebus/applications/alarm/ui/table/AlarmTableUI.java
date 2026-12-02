@@ -29,6 +29,7 @@ import org.phoebus.applications.alarm.model.AlarmTreeItem;
 import org.phoebus.applications.alarm.model.SeverityLevel;
 import org.phoebus.applications.alarm.ui.AlarmContextMenuHelper;
 import org.phoebus.applications.alarm.ui.AlarmUI;
+import org.phoebus.applications.alarm.ui.tree.DisableAction;
 import org.phoebus.framework.jobs.JobManager;
 import org.phoebus.framework.persistence.Memento;
 import org.phoebus.framework.selection.Selection;
@@ -552,6 +553,11 @@ public class AlarmTableUI extends BorderPane
             // Add guidance etc.
             if (new AlarmContextMenuHelper().addSupportedEntries(table, client, menu, selection))
                 menu_items.add(new SeparatorMenuItem());
+
+            if (AlarmUI.mayConfigure(client) && !selection.isEmpty()) {
+                menu_items.add(new DisableAction(table, client, selection));
+                menu_items.add(new SeparatorMenuItem());
+            }
 
             menu_items.add(new PrintAction(this));
             menu_items.add(new SaveSnapshotAction(table));
