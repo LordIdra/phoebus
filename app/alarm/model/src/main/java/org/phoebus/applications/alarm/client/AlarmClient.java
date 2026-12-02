@@ -21,6 +21,7 @@ import org.phoebus.applications.alarm.model.AlarmTreePath;
 import org.phoebus.applications.alarm.model.json.JsonModelReader;
 import org.phoebus.applications.alarm.model.json.JsonModelWriter;
 import org.phoebus.applications.alarm.model.json.JsonTags;
+import org.phoebus.framework.jobs.JobManager;
 import org.phoebus.util.time.TimestampFormats;
 
 import java.time.Duration;
@@ -31,6 +32,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.OptionalLong;
 import java.util.Set;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.TimeUnit;
@@ -164,11 +166,11 @@ public class AlarmClient {
     }
 
     /**
+     * Does nothing if the listener was not registered
      * @param listener Listener to remove
      */
     public void removeListener(final AlarmClientListener listener) {
-        if (!listeners.remove(listener))
-            throw new IllegalStateException("Unknown listener");
+        listeners.remove(listener);
     }
 
     /**
@@ -664,6 +666,24 @@ public class AlarmClient {
             logger.log(Level.WARNING, "Cannot acknowledge component " + item, ex);
             throw ex;
         }
+    }
+
+    /**
+     * Stop client in the background
+     *
+     * @return A future which is completed when the client has shut down
+     */
+    public CompletableFuture<Void> shutdownAsync() {
+        final CompletableFuture<Void> future = new CompletableFuture<>();
+        JobManager.schedule("Dispose alarm client for config " + config_topic, _ -> {
+            try {
+                shutdown();
+                future.complete(null);
+            } catch (final Exception ex) {
+                future.completeExceptionally(ex);
+            }
+        });
+        return future;
     }
 
     /**
